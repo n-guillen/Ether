@@ -6,6 +6,7 @@ This module defines the write_file tool service.
 
 # Imports
 from ...entities.tools.tool import Tool, Parameter
+from ...repositories.tool_repository import tool_repository
 import os
 
 # The write file logic
@@ -23,8 +24,8 @@ def write_file(file_type, file_name, file_location):
 
 
 # The write file profile
-write_file_profile = Tool("write_file","Writes a file to a given location using the specified file type, name, and location.",[
+tool_repository.append(Tool("write_file","Writes a file to a given location using the specified file type, name, and location.",[
     Parameter("file_type","string","The file extension/type (e.g., 'txt', 'html').",True,["txt","html"]),
     Parameter("file_name","string","The name of the file (without extension).",True),
     Parameter("file_location","string","The directory or path where the file should be created.",True)
-])
+]))
