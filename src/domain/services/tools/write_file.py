@@ -6,11 +6,12 @@ This module defines the write_file tool service.
 
 # Imports
 from ...entities.tools.tool import Tool, Parameter
+from ...entities.tools.tool_result import ToolResult
 from ...repositories.tool_repository import tool_repository
 import os
 
 # The write file logic
-def write_file(file_type, file_name, file_location):
+def write_file(file_type, file_name, file_location) -> ToolResult:
     """Writes a file of a specified type to a given location.
 
     Args:
@@ -23,10 +24,7 @@ def write_file(file_type, file_name, file_location):
         f.write("")
 
     # Return simple success message
-    return {
-        "successful": True,
-        "details": f"The file ({file_name}.{file_type}) was created successfully.",
-    }
+    return ToolResult(True, f"The file ({file_name}.{file_type}) was created successfully.")
 
 
 # The write file profile
