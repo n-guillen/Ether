@@ -9,9 +9,10 @@ import anthropic
 from ...entities.tools.tool import Tool
 from ...entities.llm.content import *
 from ...entities.llm.context.context import Context, ContextType
+from .parse_response import parse_response
 
 # The logic for invoking a model
-def invoke_model(window: list[Context], system: str = None, tools: list[Tool] = None):
+def invoke_model(window: list[Context], system: str = None, tools: list[Tool] = None) -> Context:
     """Invoke a chat model and returns its response context.
     
     Args:
@@ -26,6 +27,6 @@ def invoke_model(window: list[Context], system: str = None, tools: list[Tool] = 
     }
     if tools:
         kwargs["tools"] = [tool.to_dict() for tool in tools]
-    
+
     response = anthropic.Anthropic().messages.create(**kwargs)
-    return response
+    return parse_response(response)

@@ -22,10 +22,12 @@ window = [
 ]
 
 response = invoke_model(window, None, tools)
-for content in response.content:
-    if content.type == "text":
-        print("[-] " + content.text + "\n")
-    if content.type == "tool_use":
-        print("[>] Performing " + content.name + " with parameters:")
-        for value in content.input:
-            print("[>] " + value + " || " + content.input[value])
+print(response.to_dict())
+
+# for content in response.content:
+#     if content.type == "text":
+#         print("[-] " + content.text + "\n")
+#     if content.type == "tool_use":
+#         print("[>] Performing " + content.name + " with parameters:")
+#         for value in content.input:
+#             print("[>] " + value + " || " + content.input[value])

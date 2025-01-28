@@ -8,13 +8,13 @@ from .content import Content, ContentType
 
 # The tool use content class derived from the base content class
 class ToolUseContent(Content):
-    def __init__(self, id: str, name: str, input: str):
+    def __init__(self, id: str, name: str, input):
         """The tool use that a model will construct when calling a provided tool.
         
         Args:
             id (str): The tool use id.
             name (str): The name of the tool being called.
-            input (str): The parameters the tool is calling for."""
+            input: The parameters the tool is calling for."""
         super().__init__(ContentType.tool_use)
         self.id = id
         self.name = name
