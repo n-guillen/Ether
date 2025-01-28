@@ -13,7 +13,7 @@ window = [
     Context(
         [
             TextContent(
-                "Hey Ether! Could you please create a text file for me on my desktop named flowers?"
+                "Hey Ether! I'm running a test on your tool usage. Can you please create 18 text files on my desktop please? Number them from 1 to 18 please! Thank you!"
             )
         ],
         ContextType.user,
@@ -31,6 +31,10 @@ for content in response.content:
     # Actuate their tool use
     if content.type == ContentType.tool_use:
         tool_use_content: ToolUseContent = content
-        print("[>] Performing " + tool_use_content.name + " with parameters:")
 
-        print(tool_actuator(tool_use_content).to_dict())
+        print("[>] Performing " + tool_use_content.name + " with parameters:")
+        for value in tool_use_content.input:
+            print("[>] " + value + ": " + tool_use_content.input[value])
+
+        # Actuate the tool use
+        tool_actuator(tool_use_content)

@@ -16,7 +16,10 @@ def tool_actuator(tool: ToolUseContent) -> Context:
     
     Args:
         tool (ToolUseContent): The tool use content to actuate."""
-    result: ToolResult = globals()[tool.name](**tool.input)
-    result_content = ToolResultContent(tool.id, result.to_dict())
+    try:
+        result: ToolResult = globals()[tool.name](**tool.input)
+    except Exception as e:
+        result: ToolResult = ToolResult(False, f"Failed to actuate tool: {e}")
 
+    result_content = ToolResultContent(tool.id, result.to_dict())
     return Context([result_content], ContextType.user)
