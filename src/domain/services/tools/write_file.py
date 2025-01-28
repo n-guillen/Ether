@@ -22,6 +22,12 @@ def write_file(file_type, file_name, file_location):
     with open(full_path, "w") as f:
         f.write("")
 
+    # Return simple success message
+    return {
+        "successful": True,
+        "details": f"The file ({file_name}.{file_type}) was created successfully.",
+    }
+
 
 # The write file profile
 tool_repository.append(Tool("write_file","Writes a file to a given location using the specified file type, name, and location.",[
