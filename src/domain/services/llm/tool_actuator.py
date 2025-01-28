@@ -11,7 +11,7 @@ from ...entities.tools.tool_result import ToolResult
 from ...services.tools import *
 
 # Logic to execute the requested tool and return tool result content
-def tool_actuator(tool: ToolUseContent) -> Context:
+def tool_actuator(tool: ToolUseContent) -> ToolResultContent:
     """Actuate (execute) a tool from a tool use content then return the tool result.
     
     Args:
@@ -21,5 +21,5 @@ def tool_actuator(tool: ToolUseContent) -> Context:
     except Exception as e:
         result: ToolResult = ToolResult(False, f"Failed to actuate tool: {e}")
 
-    result_content = ToolResultContent(tool.id, result.to_dict())
-    return Context([result_content], ContextType.user)
+    result_content = ToolResultContent(result, tool.id)
+    return result_content

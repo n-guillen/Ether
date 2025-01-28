@@ -17,6 +17,6 @@ class ToolResult:
 
     def to_dict(self):
         if self.details:
-            return {"success": self.success, "details": self.details}
+            return f"success {self.success}, details {self.details}"
         else:
-            return {"success": self.success}
+            return f"success {self.success}"
