@@ -8,7 +8,7 @@ from .. import app
 from ...application.chat.use_cases import *
 
 
-@app.route("/project/create", methods=["POST"])
+@app.route("/chat/message", methods=["POST"])
 def project_create():
     """Create the project, it will be added to persistence, and then return the project identifier back as the response."""
     try:
