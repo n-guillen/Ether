@@ -16,7 +16,7 @@ class WriteFileTool(BaseTool):
             "write_file",
             "Writes a file to a given location using the specified file type, name, and location.",
             [
-                Parameter("file_type","string","The file extension/type (e.g., 'txt', 'html').",True,["txt","html"]),
+                Parameter("file_type","string","The file extension/type (e.g., 'txt', 'html').",True),
                 Parameter("file_name","string","The name of the file (without extension).",True),
                 Parameter("file_location","string","The directory or path where the file should be created.",True)
             ],

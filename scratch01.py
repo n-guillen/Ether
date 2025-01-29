@@ -63,6 +63,6 @@ def query():
 
 # query_input("I would like to test your tooling capability. Can you please create three text files on my desktop with random names?")
 # query_input("Great, now can you please create another file called experiment01.txt using the write_file tool and then at the same time use a powershell script to add random text into that file. And after you have completed doing that, can you please tell me what WIFI my computer is connected to along with other technical details? Do that only AFTER you've finished the first one.")
-query_input("Can you please check what the current terms are? It is in the TermCalendar table, with the columns StartDate and EndDate defining the dates.")
+# query_input("Can you please check what the current terms are? It is in the TermCalendar table, with the columns StartDate and EndDate defining the dates.")
 while (True):
     query_input(input())
