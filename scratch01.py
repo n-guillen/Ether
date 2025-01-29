@@ -2,7 +2,9 @@ from src.domain.entities.llm.content import *
 from src.domain.entities.llm.context.context import Context, ContextType
 from src.domain.services.llm.invoke_model import invoke_model
 from src.domain.services.llm.tool_actuator import tool_actuator
-from src.domain.repositories.tool_repository import tool_repository
+
+from src.infrastructure.dependencies import tool_repository
+
 import os, platform, getpass, datetime
 
 #
@@ -43,7 +45,7 @@ def query():
             tool_use_content: ToolUseContent = content
 
             # Actuate the tool use, create content for it, and then add it to the result content collection list
-            result_content = tool_actuator(tool_use_content)
+            result_content = tool_actuator(tool_use_content, tool_repository)
             collected_result_content.append(result_content)
 
             print("[>] Performed " + tool_use_content.name + "() tool use with success status: " + str(result_content.tool_result.success))
@@ -61,6 +63,6 @@ def query():
 #
 
 query_input("I would like to test your tooling capability. Can you please create three text files on my desktop with random names?")
-query_input("Great, now can you please create another file called experiment01.txt using the write_file tool and then at the same time use a powershell script to add random text into that file. And after you have completed doing that, can you please tell me what WIFI my computer is connected to along with other technical details? Do that only AFTER you've finished the first one.")
-while (True):
-    query_input(input())
+# query_input("Great, now can you please create another file called experiment01.txt using the write_file tool and then at the same time use a powershell script to add random text into that file. And after you have completed doing that, can you please tell me what WIFI my computer is connected to along with other technical details? Do that only AFTER you've finished the first one.")
+# while (True):
+#     query_input(input())

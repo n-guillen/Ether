@@ -1,8 +1,12 @@
 """
-module: tool.py
+tool.py
 
-description: This module defines the tool and parameter class.
+This module defines the tool and parameter class.
 """
+
+# Imports
+from abc import ABC, abstractmethod
+from .tool_result import ToolResult
 
 class Parameter:
     def __init__(
@@ -40,7 +44,7 @@ class Parameter:
                 "description": self.description,
             }
 
-class Tool:
+class BaseTool(ABC):
     def __init__(self, name: str, description: str, parameters: list[Parameter]):
         """A tool describes the details for performing a specific function.
 
@@ -51,6 +55,11 @@ class Tool:
         self.name = name
         self.description = description
         self.parameters = parameters
+
+    @abstractmethod
+    def execute(self, **kwargs) -> ToolResult:
+        """Executes the tool and returns a tool result."""
+        pass
 
     def to_dict(self):
         return {
