@@ -4,7 +4,7 @@ tool_result.py
 This module defines the result of a tool's execution.
 """
 
-# The tool result class
+# The tool result class #TODO: Make different kinds of results for presentation.
 class ToolResult:
     def __init__(self, success: bool, details: str = None):
         """The result of a tool's execution.

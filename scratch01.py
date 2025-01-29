@@ -2,9 +2,7 @@ from src.domain.entities.llm.content import *
 from src.domain.entities.llm.context.context import Context, ContextType
 from src.domain.services.llm.invoke_model import invoke_model
 from src.domain.services.llm.tool_actuator import tool_actuator
-
 from src.infrastructure.dependencies import tool_repository
-
 import os, platform, getpass, datetime
 
 #
@@ -63,6 +61,6 @@ def query():
 #
 
 query_input("I would like to test your tooling capability. Can you please create three text files on my desktop with random names?")
-# query_input("Great, now can you please create another file called experiment01.txt using the write_file tool and then at the same time use a powershell script to add random text into that file. And after you have completed doing that, can you please tell me what WIFI my computer is connected to along with other technical details? Do that only AFTER you've finished the first one.")
-# while (True):
-#     query_input(input())
+query_input("Great, now can you please create another file called experiment01.txt using the write_file tool and then at the same time use a powershell script to add random text into that file. And after you have completed doing that, can you please tell me what WIFI my computer is connected to along with other technical details? Do that only AFTER you've finished the first one.")
+while (True):
+    query_input(input())
