@@ -30,7 +30,7 @@ class ExecuteSQLTool(BaseTool):
         restricted_keywords = ["delete", "update", "drop", "insert", "alter"]
 
         if any(keyword in query for keyword in restricted_keywords) or not query.startswith("select"):
-            return ToolResult(False, "Execution failed: Only SELECT queries are allowed.")
+            return ToolResult(self.name, kwargs, False, "Execution failed: Only SELECT queries are allowed.")
 
         try:
             # Fill in actual connection details here
@@ -58,6 +58,6 @@ class ExecuteSQLTool(BaseTool):
             cursor.close()
             connection.close()
 
-            return ToolResult(True, f"Query executed successfully. Columns: {columns}, Results: {results}")
+            return ToolResult(self.name, kwargs, True, f"Query executed successfully. Columns: {columns}, Results: {results}")
         except Exception as e:
-            return ToolResult(False, f"An error occurred: {str(e)}")
+            return ToolResult(self.name, kwargs, False, f"An error occurred: {str(e)}")

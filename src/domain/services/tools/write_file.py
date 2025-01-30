@@ -40,5 +40,5 @@ class WriteFileTool(BaseTool):
 
         # Return simple success message
         return ToolResult(
-            True, f"The file ({file_name}.{file_type}) was created successfully."
+            self.name, kwargs, True, f"The file ({file_name}.{file_type}) was created successfully."
         )

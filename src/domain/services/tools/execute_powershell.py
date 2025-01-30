@@ -37,7 +37,7 @@ class ExecutePowerShellTool(BaseTool):
         # Simple restriction check for dangerous commands
         restricted_keywords = ["remove-item", "del ", "rmdir", "rm "]
         if any(keyword in command.lower() for keyword in restricted_keywords):
-            return ToolResult(False, "Execution failed: Command contains restricted operation.")
+            return ToolResult(self.name, kwargs, False, "Execution failed: Command contains restricted operation.")
 
         try:
             result = subprocess.run(
@@ -47,13 +47,17 @@ class ExecutePowerShellTool(BaseTool):
             )
             if result.returncode == 0:
                 return ToolResult(
+                    self.name,
+                    kwargs,
                     True,
                     f"Command executed successfully.\nOutput:\n{result.stdout}"
                 )
             else:
                 return ToolResult(
+                    self.name,
+                    kwargs,
                     False,
-                    f"Command failed.\nError:\n{result.stderr}"
+                    f"Command failed.\nError:\n{result.stderr}",
                 )
         except Exception as e:
-            return ToolResult(False, f"An error occurred: {str(e)}")
+            return ToolResult(self.name, kwargs, False, f"An error occurred: {str(e)}")

@@ -22,7 +22,7 @@ def tool_actuator(tool: ToolUseContent, tool_repository: ToolRepositoryInterface
         # Find the tool within the repository and execute it
         tool_result: ToolResult = tool_repository.get_tool_by_name(tool.name).execute(**tool.input)
     except Exception as e:
-        tool_result: ToolResult = ToolResult(False, f"Failed to actuate tool: {e}")
+        tool_result: ToolResult = ToolResult(False, tool.input, f"Failed to actuate tool: {e}")
 
     result_content = ToolResultContent(tool_result, tool.id)
     return result_content
