@@ -10,6 +10,7 @@ import os, platform, getpass, datetime
 # Flow of business logic (application layer testing)
 #
 
+show_tool_details = True
 system_prompt = f"""You are designed to assist the user with what they request. Please respond to the user simply, and if the user requests assistance with performing something use the best choice tool you have access to.
 
 This machine is running {platform.system()} {platform.version()}, the username is {getpass.getuser()}, the user directory is {os.path.expanduser('~')}. The current date and time is {datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}."""
@@ -35,7 +36,7 @@ def query_and_handle_response():
     if len(tool_use_requests) > 0:
         tool_results = window.use_tools(tool_use_requests) # Use all of the requested tools
 
-        if (True):
+        if (show_tool_details):
             for result in tool_results:
                 if (result.success):
                     print("[>] Successfully executed [" + result.name + "] tool.") 
@@ -62,8 +63,8 @@ def query_input(input: str):
 # Testing
 #
 
-# query_input("I would like to test your tooling capability. Can you please create one text file on my desktop with the name flowers.txt?")
-# query_input("I would like to test your tooling capability. Can you please create three text files on my desktop with random names?")
+# query_input("Can you please create one text file on my desktop with the name flowers.txt?")
+query_input("Can you please create three text files on my desktop with the name flower0?")
 # query_input("Great, now can you please create another file called experiment01.txt using the write_file tool and then at the same time use a powershell script to add random text into that file. And after you have completed doing that, can you please tell me what WIFI my computer is connected to along with other technical details? Do that only AFTER you've finished the first one.")
 # query_input("Can you please check what the current terms are? It is in the TermCalendar table, with the columns StartDate and EndDate defining the dates.")
 while (True):
