@@ -30,5 +30,6 @@ def invoke_model(window: list[Context], system: str = None, additional_tool_regi
         system=system or "",
         messages=[context.to_dict() for context in window],
         tools=[tool.to_dict() for tool in combined_registry.values()],
+        tool_choice={"type": "any"}
     )
     return parse_response(response)

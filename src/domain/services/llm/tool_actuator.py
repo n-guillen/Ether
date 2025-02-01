@@ -21,7 +21,7 @@ def tool_actuator(tool: ToolUseContent) -> ToolResultContent:
         # Find the tool within the tool registry and execute it
         tool_result: ToolResult = tool_registry.get(tool.name).execute(**tool.input)
     except Exception as e:
-        tool_result: ToolResult = ToolResult(False, tool.input, f"Failed to actuate tool: {e}")
+        tool_result: ToolResult = ToolResult(False, tool.input, f"Failed to actuate [{tool.name}] tool: {e}")
 
     result_content = ToolResultContent(tool_result, tool.id)
     return result_content

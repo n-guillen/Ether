@@ -54,7 +54,7 @@ class Conversation():
         user_context = Context([TextContent(input)], ContextType.user)
         return self.query_context(user_context)
 
-    def use_tools(self, tool_uses: list[ToolUseContent], additional_results: list[ToolResultContent] = None) -> list[ToolResult]:
+    def use_tools(self, tool_uses: list[ToolUseContent], additional_results: list[ToolResultContent] = None) -> Context:
         """Uses all the requested tools, adds the tool result contexts to the context window, and then returns the tool results.
         
         Args:
@@ -72,5 +72,5 @@ class Conversation():
         tool_result_context = Context(result_contents, ContextType.user)
         self.add_context(tool_result_context)
 
-        # Return the list of tool results
-        return [result.tool_result for result in result_contents]
+        # Return the main results context
+        return tool_result_context

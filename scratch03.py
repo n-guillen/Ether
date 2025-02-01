@@ -15,10 +15,13 @@ from src.domain.services.tasks.step_maker import step_maker
 #
 
 example_task = Task(
-    "test task",
+    "Test task.",
     "This task should be completed exactly as expected.",
     step_maker([
-        "Please create four text files on my desktop named some random name with a number suffix attatched."
+        # "This is a testing step. Please update this task as complete right now.",
+        "Create a file called one.txt on my desktop.",
+        "Insert text that says two into that file.",
+        "Create another file on my desktop called three.txt"
     ]),
 )
 
@@ -33,4 +36,5 @@ agent = Agent(example_task)
 #
 
 # print(agent.purpose)
+
 test_response = agent.work_task()
