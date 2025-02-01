@@ -7,20 +7,19 @@ This module defines logic to actuating tool uses.
 # Import
 from ...entities.llm.content import *
 from ...entities.llm.context.context import *
-from ...entities.tools.tool_result import ToolResult
-from ...repositories.tool_repository import ToolRepositoryInterface
+from ...entities.tools import *
+from ...entities.tools.tool_registry import tool_registry
 
 # Logic to execute the requested tool and return tool result content
-def tool_actuator(tool: ToolUseContent, tool_repository: ToolRepositoryInterface) -> ToolResultContent:
+def tool_actuator(tool: ToolUseContent) -> ToolResultContent:
     """Actuate (execute) a tool from a tool use content then return the tool result.
     
     Args:
-        tool (ToolUseContent): The tool use content to actuate.
-        tool_repository (ToolRepositoryInterface): The tool repository to search from."""
-    
+        tool (ToolUseContent): The tool use content to actuate."""
+
     try:
-        # Find the tool within the repository and execute it
-        tool_result: ToolResult = tool_repository.get_tool_by_name(tool.name).execute(**tool.input)
+        # Find the tool within the tool registry and execute it
+        tool_result: ToolResult = tool_registry.get(tool.name).execute(**tool.input)
     except Exception as e:
         tool_result: ToolResult = ToolResult(False, tool.input, f"Failed to actuate tool: {e}")
 

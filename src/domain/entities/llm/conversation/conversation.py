@@ -7,23 +7,20 @@ This module defines the conversation class.
 # Imports
 from ..context import *
 from ..content import *
-from ...tools.tool import BaseTool, ToolResult
-from ....repositories.tool_repository import ToolRepositoryInterface
+from ...tools import *
 from ....services.llm.invoke_model import invoke_model
 from ....services.llm.tool_actuator import tool_actuator
 
 # The conversation class
 class Conversation():
-    def __init__(self, window: list[Context] = None, system: str = None, tool_repository: ToolRepositoryInterface = None):
+    def __init__(self, window: list[Context] = None, system: str = None):
         """The container for a context window.
 
         Args:
             system (list): (Optional) The system prompt for the conversation to follow.
-            window (list): (Optional) A window of context.
-            tool_repository (ToolRepositoryInterface): (Optional) The tool repository for the conversation to have access to."""
+            window (list): (Optional) A window of context."""
         self.system: str = system or None
         self.window: list[Context] = window or []
-        self.tool_repository: ToolRepositoryInterface = tool_repository or None
 
     def add_context(self, context: Context):
         """Adds context to the context window.
@@ -34,7 +31,7 @@ class Conversation():
 
     def query(self) -> Context:
         """Invoke a model with the current context window, add the response to the window, then return the response."""
-        response = invoke_model(self.window, self.system, self.tool_repository)
+        response = invoke_model(self.window, self.system)
         self.window.append(response)
 
         return response
@@ -63,7 +60,7 @@ class Conversation():
         # Create a list of empty result contents
         result_contents: list[ToolResultContent] = []
         for tool in tool_uses: # Iterate through every tool
-            tool_result_content = tool_actuator(tool, self.tool_repository) # Use the tool
+            tool_result_content = tool_actuator(tool) # Use the tool
             result_contents.append(tool_result_content) # Add the result content to the list
 
         # Create the main result context with the list of tool result contents
