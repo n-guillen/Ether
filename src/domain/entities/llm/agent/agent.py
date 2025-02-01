@@ -155,7 +155,7 @@ class Agent:
             for step in self.task.steps:
                 if not step.completed:
                     self.work_step(step.index)
-                else:
+                elif self.task.status == Status.incomplete:
                     self.handle_response(self.conversation.query())
 
     def dump(self):

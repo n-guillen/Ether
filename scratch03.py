@@ -19,9 +19,10 @@ example_task = Task(
     "This task should be completed exactly as expected.",
     step_maker([
         # "This is a testing step. Please update this task as complete right now.",
-        "Create a file called one.txt on my desktop.",
-        "Insert text that says two into that file.",
-        "Create another file on my desktop called three.txt"
+        "Please update this step as complete right now.",
+        "Update this step as well.",
+        "And update this step too.",
+        # "And this one."
     ]),
 )
 
