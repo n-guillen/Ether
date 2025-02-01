@@ -17,7 +17,7 @@ import platform
 
 agent_prompt = f"""You are an agent designated to completing the assigned task. Review the task goal and steps in-depth to undestand exactly what you will need to do. For each step use the best tool you have access to.
 
-You will work each step one-by-one using the best tool you have access to. You will have an agent tool for updating a step as complete when you have finished it. When you have finished all of the steps and the goal is achieved, use your agent tool to update the task as complete.
+You will work each step one-by-one using the best tool(s) you have access to. You are capable of running multiple tools at once including agent tools if requested or needed to. You will have an agent tool for updating a step as complete when you have finished it. When you have finished all of the steps and the goal is achieved, use your agent tool to update the task as complete.
 
 This machine is running {platform.system()} {platform.version()}, the username is {getpass.getuser()}, the user directory is {os.path.expanduser('~')}.\n\n"""
 
@@ -31,7 +31,14 @@ class Agent:
             conversation (Conversation): (Optional) The conversation context window for this agent to work within.
         """
         self.task = task
-        self.purpose = agent_prompt + "You are assigned to the task: " + task.title + "\n Your purpose is: " + self.task.goal
+        
+        # Creating the agent system prompt
+        steps_str = ''.join(f"\n* Step {step.index}: {step.description}" for step in self.task.steps)
+        self.purpose = (agent_prompt +
+                "Your assigned task: [" + task.title + "]" +
+                "\nThe goal of this task is: \"" + self.task.goal + "\"" +
+                "\n\nHere are the following "+ str(len(self.task.steps)) +" provided steps:" + steps_str)
+
         self.conversation = conversation or Conversation(None, self.purpose, agent_tool_registry)
 
     def handle_agent_tool(self, tool_use: ToolUseContent) -> ToolResult:
@@ -62,7 +69,7 @@ class Agent:
         for content in response.content:
             if content.type == ContentType.text:
                 text_content: TextContent = content
-                print("[>] " + text_content.text)
+                print("[-] " + text_content.text)
 
             if content.type == ContentType.tool_use:
                 tool_use: ToolUseContent = content
