@@ -13,14 +13,16 @@ from ....services.llm.tool_actuator import tool_actuator
 
 # The conversation class
 class Conversation():
-    def __init__(self, window: list[Context] = None, system: str = None):
+    def __init__(self, window: list[Context] = None, system: str = None, additional_tool_registry: dict = None):
         """The container for a context window.
 
         Args:
+            window (list): (Optional) A window of context.
             system (list): (Optional) The system prompt for the conversation to follow.
-            window (list): (Optional) A window of context."""
-        self.system: str = system or None
+            additional_tool_registry (dict): (Optional) Dictionary of additional tools to merge with the global registry."""
         self.window: list[Context] = window or []
+        self.system: str = system or None
+        self.additional_tool_registry = additional_tool_registry or None
 
     def add_context(self, context: Context):
         """Adds context to the context window.
@@ -31,7 +33,7 @@ class Conversation():
 
     def query(self) -> Context:
         """Invoke a model with the current context window, add the response to the window, then return the response."""
-        response = invoke_model(self.window, self.system)
+        response = invoke_model(self.window, self.system, self.additional_tool_registry)
         self.window.append(response)
 
         return response
@@ -52,13 +54,16 @@ class Conversation():
         user_context = Context([TextContent(input)], ContextType.user)
         return self.query_context(user_context)
 
-    def use_tools(self, tool_uses: list[ToolUseContent]) -> list[ToolResult]:
+    def use_tools(self, tool_uses: list[ToolUseContent], additional_results: list[ToolResultContent] = None) -> list[ToolResult]:
         """Uses all the requested tools, adds the tool result contexts to the context window, and then returns the tool results.
         
         Args:
-            tool_uses (list[ToolUseContent]): The tool use contents that are requesting to use a tool."""
+            tool_uses (list[ToolUseContent]): The tool use contents that are requesting to use a tool.
+            additional_results (list[ToolResultContent]): (Optional) Additional pre-processed tool results to add along with the given tool use requests."""
         # Create a list of empty result contents
         result_contents: list[ToolResultContent] = []
+        if additional_results: result_contents.extend(additional_results)
+
         for tool in tool_uses: # Iterate through every tool
             tool_result_content = tool_actuator(tool) # Use the tool
             result_contents.append(tool_result_content) # Add the result content to the list

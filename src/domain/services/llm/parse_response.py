@@ -6,7 +6,7 @@ This module defines logic for parsing the model's response into context.
 
 # Imports
 import anthropic
-from ...entities.tools.tool import BaseTool
+from ...entities.tools import *
 from ...entities.llm.content import *
 from ...entities.llm.context.context import Context, ContextType
 

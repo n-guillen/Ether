@@ -29,27 +29,27 @@ class Step():
 # The status enum
 class Status(Enum):
     incomplete = "incomplete"
-    in_progress = "in_progress"
+    # in_progress = "in_progress"
     complete = "complete"
 
 # The task class
 class Task():
-    def __init__(self, name: str, goal: str, steps: list[Step], status: Status = None):
+    def __init__(self, title: str, goal: str, steps: list[Step], status: Status = None):
         """A task encapsulates problem/ solving context and structure.
         
         Args:
-            name (str): The name of the task.
+            title (str): The title of the task.
             goal (str): The desired outcome of the task being finished successfully.
             steps (list[Step]): A list of ordered steps that lead to achieving the goal.
             status (Status): (Optional) The current status of the task."""
-        self.name = name
+        self.title = title
         self.goal = goal
         self.steps = steps
         self.status = status or Status.incomplete
 
     def to_dict(self):
         return {
-            "name": self.name,
+            "title": self.title,
             "goal": self.goal,
             "steps": [step.to_dict() for step in self.steps],
             "status": self.status.value
