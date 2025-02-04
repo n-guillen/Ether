@@ -30,6 +30,7 @@ class ExecuteSQLTool(BaseTool):
 
         restricted_keywords = ["delete", "update", "drop", "insert", "alter"]
 
+        query = query.lower() # Make the entire statment lowercase
         if any(keyword in query for keyword in restricted_keywords) or not query.startswith("select"):
             return ToolResult(cls.name, kwargs, False, "Execution failed: Only SELECT queries are allowed.")
 
