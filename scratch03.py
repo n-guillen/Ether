@@ -15,14 +15,14 @@ from src.domain.services.tasks.step_maker import step_maker
 #
 
 example_task = Task(
-    "Test task.",
+    "Example task",
     "This task should be completed exactly as expected.",
     step_maker([
-        # "This is a testing step. Please update this task as complete right now.",
-        "Please update this step as complete right now.",
-        "Update this step as well.",
-        "And update this step too.",
-        # "And this one."
+        "Find the student excel file on my desktop that shows their student record.",
+        "Find all of this student's meal uses during their attendance (wcuCafeStudentMeal or something, for column StudentUID).",
+        "Map the term from their meal records (TermCalendar, TextTerm column).",
+        "Create a brief summary text of their meal uses to the desktop (how many, organized by term, etc..).",
+        "Create a students folder on my desktop, then make a folder for this student, and move all of the related files into this location."
     ]),
 )
 
@@ -36,6 +36,4 @@ agent = Agent(example_task)
 # Testing the agent's ability to work a task
 #
 
-# print(agent.purpose)
-
-test_response = agent.work_task()
+agent.work_task()

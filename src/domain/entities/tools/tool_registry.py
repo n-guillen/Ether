@@ -10,7 +10,7 @@ from .agent_tools import *
 
 # The single tool registry
 tool_registry = {
-    WriteFileTool.name: WriteFileTool,
+    # WriteFileTool.name: WriteFileTool,
     ExecutePowerShellTool.name: ExecutePowerShellTool,
     ExecuteSQLTool.name: ExecuteSQLTool,
 }
