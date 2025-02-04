@@ -21,7 +21,7 @@ You will work each step one-by-one using the best tool(s) you have access to. Yo
 
 This machine is running {platform.system()} {platform.version()}, the username is {getpass.getuser()}, the user directory is {os.path.expanduser('~')}.\n\n"""
 
-# The agent class
+# The agent class #TODO: Remove all of the debuggging prints and code
 class Agent:
     def __init__(self, task: Task, conversation: Conversation = None):
         """An agent carries out completing a task by using tools.
