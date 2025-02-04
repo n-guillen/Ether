@@ -5,7 +5,7 @@ This modules defines the tool result content derived from the base content that 
 """
 # Imports
 from .content import Content, ContentType
-from ....entities.tools.tool_result import ToolResult
+from ....entities.tools import *
 
 # The tool result content class derived from the base content class
 class ToolResultContent(Content):
