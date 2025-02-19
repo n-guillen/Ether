@@ -91,6 +91,7 @@
     border-bottom: 1px solid rgba(255, 255, 255, 0.055);
 }
 .conversation-container .header p {
+    color: rgba(255, 255, 255, 0.781);
     font-size: 105%;
     font-family: "Archia";
     font-style: italic;
@@ -112,9 +113,9 @@
     /* Flex controls */
 
     /* Dimensionals */
-    padding: 15px;
-    padding-top: 10px;
-    padding-bottom: 10px;
+    padding: 20px;
+    padding-top: 15px;
+    padding-bottom: 15px;
     margin-top: 10px;
     margin-bottom: 10px;
 
@@ -124,6 +125,11 @@
 .message p {
     font-size: 115%;
     margin: 0px;
+}
+
+.message.assistant {
+    background: rgb(0,0,0);
+    background: linear-gradient(360deg, rgba(0,0,0,1) 0%, rgb(16, 16, 16) 100%);
 }
 
 /*************/
