@@ -1,0 +1,104 @@
+.example {
+    /* Flex controls */
+
+
+    /* Dimensionals */
+
+
+    /* Appearance */
+
+}
+
+/*********/
+/* Fonts */
+@font-face {
+    font-family: 'Archia';
+    src: url('../public/fonts/archia-regular-webfont.ttf') format('truetype');
+}
+@font-face {
+    font-family: "Geist";
+    src: url("https://cdn.prod.website-files.com/65dde91b97f57798d8d9f792/65e70181b04f4bf0a43551c8_Geist-Regular.otf") format("opentype");
+}
+
+/*****************/
+/* Global styles */
+body {margin: 0px;}
+* {color: white; font-family: "Geist";}
+h1 {font-weight: 100;}
+
+/*****************/
+/* Main container */
+.main-container {
+    /* Flex controls */
+    display: flex;
+    flex-direction: row;
+
+    /* Dimensionals */
+    width: 100%;
+    height: 100vh;
+
+    /* Appearance */
+    background-color: black;
+}
+
+/**********************/
+/* Navigation sidebar */
+.navigation {
+    /* Flex controls */
+    display: flex;
+    flex-direction: column;
+
+    /* Dimensionals */
+    width: 70px;
+
+    /* Appearance */
+    background-color: rgba(255, 255, 255, 0.028);
+    border-right: 1px solid rgba(255, 255, 255, 0.055);
+}
+
+.navigation .logo {
+    /* Dimensionals */
+    height: 80px;
+
+    /* Appearance */
+    background-image: url("../public/images/logo01.png");
+    background-size: 75%;
+    background-position: center;
+    background-repeat: no-repeat;
+
+}
+.navigation .links {
+    /* Flex controls */
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+
+    /* Dimensionals */
+
+    /* Appearance */
+    border-top: 1px solid rgba(255, 255, 255, 0.025);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.025);
+
+}
+.navigation .profile {
+    /* Dimensionals */
+    height: 80px;
+
+    /* Appearance */
+
+}
+.links a, .profile a {
+    display: none;
+}
+
+/***********/
+/* Content */
+.content {
+    /* Flex controls */
+    flex: 1;
+    display: flex;
+
+    /* Dimensionals */
+
+    /* Appearance */
+}
