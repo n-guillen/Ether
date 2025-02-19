@@ -58,7 +58,7 @@ h1 {font-weight: 100;}
 
 .navigation .logo {
     /* Dimensionals */
-    height: 80px;
+    height: 65px;
 
     /* Appearance */
     background-image: url("../public/images/logo01.png");
