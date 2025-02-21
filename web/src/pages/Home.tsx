@@ -30,6 +30,7 @@ const Home: React.FC = () => {
         setMessage(prevMessages => [...prevMessages, message]);
     }
 
+    // Handle sending the message
     const handleSend = () => {
         if(input.trim()){
             // Create a new message object
@@ -53,6 +54,14 @@ const Home: React.FC = () => {
             addMessage(demoMessage)
         }
     }
+
+    // Listen for Enter on the input textarea
+    const handleKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
+        if (event.key === "Enter") {
+            event.preventDefault(); // Prevents new lines in the textarea
+            handleSend();
+        }
+    };
 
     return (
         <div className='container'>
@@ -87,8 +96,9 @@ const Home: React.FC = () => {
                     placeholder='Ask a question or make a request...'
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
+                    onKeyDown={handleKeyDown}
                 />
-                <button onClick={handleSend}>Send</button>
+                <button onClick={handleSend}>↲</button>
             </div>
         </div>
     );
