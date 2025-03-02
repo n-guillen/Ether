@@ -1,5 +1,7 @@
 import React, {useState, useEffect} from 'react'
+
 import Message, {MessageProps} from '../components/Message'
+import { Button } from "@/components/ui/button"
 
 import './home.css'
 
@@ -98,7 +100,8 @@ const Home: React.FC = () => {
                     onChange={(e) => setInput(e.target.value)}
                     onKeyDown={handleKeyDown}
                 />
-                <button onClick={handleSend}>↲</button>
+                {/* <button onClick={handleSend}>↲</button> */}
+                <Button>Send</Button>
             </div>
         </div>
     );
