@@ -40,6 +40,7 @@ const Home: React.FC = () => {
                 id: Date.now().toString(),
                 type: 'user',
                 content: input,
+                timestamp: new Date(),
             }
 
             // Add the message to state, which will update the UI
@@ -52,7 +53,7 @@ const Home: React.FC = () => {
             setInput('')
 
             /* DEMO MESSAGES */
-            var demoMessage: MessageProps = { id: '1', type: 'assistant', content: 'Yes of course! I\'ll go ahead and create three text files on your desktop each with a random color as the suffix on the end of each file.' }
+            var demoMessage: MessageProps = { id: '1', type: 'assistant', content: 'Yes of course! I\'ll go ahead and create three text files on your desktop each with a random color as the suffix on the end of each file.', timestamp: new Date() }
             addMessage(demoMessage)
         }
     }
@@ -70,29 +71,26 @@ const Home: React.FC = () => {
             <div className='chat'>
                 {messages.length === 0 ? (
                     // Display the introductory header
-                    <div className='intro-header'>
+                    <div className='welcome'>
                         <h1>How can I help you?</h1>
                         <p>Ask for assistance with completing tasks.</p>
                     </div>
                 ):(
                     // Otherwise, display each message in state
-                    <div className='conversation-container'>
-                        <div className='header'>
-                            <p>Example conversation</p>
-                        </div>
-                        <div className='message-list'>
-                            {messages.map(message => (
-                                <Message
-                                    key={message.id}
-                                    id = { message.id }
-                                    type = { message.type }
-                                    content = { message.content }
-                                />
-                            ))}
-                        </div>
+                    <div className='message-list'>
+                        {messages.map(message => (
+                            <Message
+                                key={message.id}
+                                id={message.id}
+                                type={message.type}
+                                content={message.content}
+                                timestamp={message.timestamp}
+                            />
+                        ))}
                     </div>
                 )}
             </div>
+
             <div className='input'>
                 <textarea 
                     placeholder='Ask a question or make a request...'
@@ -100,8 +98,7 @@ const Home: React.FC = () => {
                     onChange={(e) => setInput(e.target.value)}
                     onKeyDown={handleKeyDown}
                 />
-                {/* <button onClick={handleSend}>↲</button> */}
-                <Button>Send</Button>
+                <Button onClick={handleSend}>Send</Button>
             </div>
         </div>
     );

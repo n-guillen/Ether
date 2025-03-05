@@ -1,45 +1,21 @@
 /*************/
-/* Header */
-.example {
-    /* Flex controls */
-
-
-    /* Dimensionals */
-
-
-    /* Appearance */
-
-}
-
-
-/*************/
 /* Container */
 .container {
-    /* Flex controls */
-    flex: 1;
     display: flex;
     flex-direction: column;
+
+    padding: 10px;
 }
 
 /******************/
 /* Chat container */
 .chat {
-    /* Flex controls */
-    flex: 2;
-    display: flex;
-    justify-content: center;
-
-    /* Dimensionals */
-
-
-    /* Appearance */
-
+    flex: 1;
 }
 
 /*************/
-/* Intro header */
-.intro-header {
-    /* Flex controls */
+/* Welcome header */
+.welcome {
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -47,17 +23,14 @@
     align-items: center;
 
 }
-.intro-header h1 {
-    /* Dimensional */
+.welcome h1 {
     margin-bottom: 0px;
-    /* Appearance */
+    
     font-family: "Archia";
     font-size: 270%;
 }
-.intro-header p {
-    /* Dimensional */
+.welcome p {
     margin-top: 10px;
-    /* Appearance */
     
     font-size: 120%;
     color: rgba(255, 255, 255, 0.333)
@@ -65,130 +38,123 @@
 
 /*************/
 /* Conversation container */
-.conversation-container {
-    /* Flex controls */
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    /* Dimensionals */
-
-    /* Appearance */
-
-}
-
-.conversation-container .header {
-    /* Flex controls */
-
-    /* Dimensionals */
-    width: 100%;
-    height: 65px;
-
-    /* Appearance */
-    text-align: center;
-    background-color: rgba(255, 255, 255, 0.028);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.055);
-}
-.conversation-container .header p {
-    color: rgba(255, 255, 255, 0.781);
-    font-size: 105%;
-    font-family: "Archia";
-    font-style: italic;
-    text-align: center;
-}
-
 .message-list {
-    /* Flex controls */
     flex: 1;
     
-    /* Dimensionals */
-    max-width: 900px;
+    width: 100%;
     padding-top: 5px;
     padding-bottom: 5px;
-    max-height: 60vh;
     overflow-y: scroll;
 
-    /* Appearance */
     scrollbar-width: none;
 }
+.message:last-child {
+    border-bottom: none;
+}
 .message {
-    /* Flex controls */
+    display: flex;
+    flex-direction: row;
 
-    /* Dimensionals */
-    padding: 20px;
-    padding-top: 15px;
-    padding-bottom: 15px;
-    margin-top: 10px;
-    margin-bottom: 10px;
+    padding: 15px;
+    padding-left: 0px;
+    padding-right: 0px;
 
-    /* Appearance */
-    border-radius: 7px;
+    /* border-bottom: 1px solid rgba(255, 255, 255, 0.084); */
 }
-.message p {
+
+.message .from {
+    flex: 1;
+    display: flex;
+    flex-direction: row-reverse;
+}
+.message .from #meta {
+    display: none;
+}
+.message .from #avatar {
+    width: 38px;
+    height: 38px;
+    margin-right: 10px;
+
+    background-size: cover;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.091);
+}
+
+.message.user .from #avatar {
+    background-image: url("../../public/images/user_dark.jpg");
+}
+.message.assistant .from #avatar {
+    background-image: url("../../public/images/ai_dark.png");
+}
+
+.message .from p {
+    font-family: "Archia";
+}
+.message .from #type {
+    font-size: 110%;
+}
+.message .from #timestamp {
+    font-size: 85%;
+    color: rgba(255, 255, 255, 0.541);
+}
+
+.message .content {
+    flex: 3;
+}
+.message.assistant .content p {
+    color: rgba(255, 255, 255, 0.717);
+}
+
+.message .space {
+    flex: 1;
+}
+
+.message .content p {
+    margin-top: auto;
+    margin-bottom: auto;
+    margin-left: 0xp;
+
     font-size: 115%;
-    margin: 0px;
-}
-.message.assistant {
-    background: rgb(0,0,0);
-    background: linear-gradient(360deg, rgba(0,0,0,1) 0%, rgb(16, 16, 16) 100%);
 }
 
 /*************/
 /* Input */
 .input {
-    /* Flex controls */
-    flex: 1;
     display: flex;
-    justify-content: center;
-    align-items: center;
+    flex-direction: column;
 
-    /* Dimensionals */
+    margin: 50px;
+    margin-left: auto;
+    margin-right: auto;
+    width: 800px;
 
-    /* Appearance */
-}
-.input textarea {
-    /* Flex controls */
-    flex: 1;
-
-    /* Dimensionals */
-    height: 125px;
-    max-width: 900px;
-    margin: 25px;
     padding: 15px;
     padding-top: 12px;
     padding-bottom: 12px;
 
-    /* Appearance */
-    font-size: 125%;
     color: rgba(255, 255, 255, 0.804);
     background-color: rgba(255, 255, 255, 0.028);
-    border: 2px solid rgba(255, 255, 255, 0.055);
-    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.055);
+    border-radius: 7px;
+}
+.input textarea {
+    flex: 1;
+
+    font-size: 110%;
     resize: none;
 }
+.input button {
+    margin-left: auto;
+    width: 80px;
+
+    color: black;
+    background-color: white;
+    border-radius: 5px;
+}
 .input textarea::placeholder {
+    font-family: "Archia";
     color: rgba(255, 255, 255, 0.143);
 }
 .input textarea:focus {
     outline: none;
-}
-
-.input button {
-    height: 125px;
-    margin: 25px;
-    margin-left: unset;
-    padding: 8px;
-
-    color: #fff;
-    font-size: 280%;
-    border: 2px solid rgba(255, 255, 255, 0.055);
-    background-color: rgba(255, 255, 255, 0.028);
-    border-radius: 5pc;
-}
-
-.input button:hover {
-    border: 2px solid rgba(255, 255, 255, 0.10);
-    background-color: rgba(255, 255, 255, 0.068);
-    cursor: pointer;
 }

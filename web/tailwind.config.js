@@ -38,6 +38,7 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        ring: "hsl(var(--ring))", // Added so outline-ring/50 works!
       },
       borderRadius: {
         lg: "var(--radius)",

@@ -5,13 +5,26 @@ export interface MessageProps {
     id: string;
     type: 'user' | 'assistant';
     content: string;
+    timestamp: Date;
 }
 
 // The message component takes a message object and renders it
-const Message: React.FC<MessageProps> = ({id, type, content}) => {
+const Message: React.FC<MessageProps> = ({ id, type, content, timestamp }) => {
     return (
         <div className={`message ${type}`} data-id={id}>
-            <p>{content}</p>
+            <div className='from' >
+                <div id='avatar'>
+
+                </div>
+                <div id='meta'>
+                    <p id='type'>{type}</p>
+                    <p id='timestamp'>{timestamp.toLocaleTimeString()}</p>
+                </div>
+            </div>
+            <div className='content'>
+                <p>{content}</p>
+            </div>
+            <div className='space'></div>
         </div>
     )
 }
