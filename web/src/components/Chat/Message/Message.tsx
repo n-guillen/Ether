@@ -1,4 +1,5 @@
 import React from 'react';
+import './Message.css'
 
 // The message prop interface
 export interface MessageProps {

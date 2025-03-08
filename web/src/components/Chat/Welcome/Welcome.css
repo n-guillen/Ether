@@ -1,0 +1,22 @@
+.welcome {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.welcome h1 {
+    margin-bottom: 0px;
+
+    font-family: "Archia";
+    font-size: 270%;
+}
+
+.welcome p {
+    margin-top: 10px;
+
+    font-size: 120%;
+    color: rgba(255, 255, 255, 0.333)
+}

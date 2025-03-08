@@ -1,0 +1,74 @@
+.message {
+    display: flex;
+    flex-direction: row;
+
+    padding: 15px;
+    padding-left: 0px;
+    padding-right: 0px;
+
+    /* border-bottom: 1px solid rgba(255, 255, 255, 0.084); */
+}
+
+.message .from {
+    flex: 1;
+    display: flex;
+    flex-direction: row-reverse;
+}
+
+.message .from #meta {
+    display: none;
+}
+
+.message .from #avatar {
+    width: 38px;
+    height: 38px;
+    margin-right: 10px;
+
+    background-size: cover;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.091);
+}
+
+.message.user .from #avatar {
+    background-image: url("../../public/images/user_dark.jpg");
+}
+
+.message.assistant .from #avatar {
+    background-image: url("../../public/images/ai_dark.png");
+}
+
+.message .from p {
+    font-family: "Archia";
+}
+
+.message .from #type {
+    font-size: 110%;
+}
+
+.message .from #timestamp {
+    font-size: 85%;
+    color: rgba(255, 255, 255, 0.541);
+}
+
+.message .content {
+    flex: 3;
+    display: flex;
+    flex-direction: column;
+    overflow: unset;
+}
+
+.message.assistant .content p {
+    color: rgba(255, 255, 255, 0.717);
+}
+
+.message .space {
+    flex: 1;
+}
+
+.message .content p {
+    margin-top: auto;
+    margin-bottom: auto;
+    margin-left: 0xp;
+
+    font-size: 115%;
+}

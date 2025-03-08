@@ -1,15 +1,16 @@
 import React, {useState, useEffect} from 'react'
 
-import Message, {MessageProps} from '../components/Message'
-import { Button } from "@/components/ui/button"
+import Welcome from '@/components/Chat/Welcome/Welcome'
+import Message, {MessageProps} from '@/components/Chat/Message/Message'
+import Input from '@/components/Chat/Input/Input'
 
-import './home.css'
+import './Chat.css'
 
 // Uncomment and configure this when you're ready to integrate Socket.IO
 // import io from 'socket.io-client';
 // const socket = io('http://your-backend-url');
 
-const Home: React.FC = () => {
+const Chat: React.FC = () => {
     const [messages, setMessage] = useState<MessageProps[]>([]);
     const [input, setInput] = useState('');
 
@@ -70,11 +71,8 @@ const Home: React.FC = () => {
         <div className='container'>
             <div className='chat'>
                 {messages.length === 0 ? (
-                    // Display the introductory header
-                    <div className='welcome'>
-                        <h1>How can I help you?</h1>
-                        <p>Ask for assistance with completing tasks.</p>
-                    </div>
+                    // Display the welcome header
+                    <Welcome />
                 ):(
                     // Otherwise, display each message in state
                     <div className='message-list'>
@@ -91,17 +89,14 @@ const Home: React.FC = () => {
                 )}
             </div>
 
-            <div className='input'>
-                <textarea 
-                    placeholder='Ask a question or make a request...'
-                    value={input}
-                    onChange={(e) => setInput(e.target.value)}
-                    onKeyDown={handleKeyDown}
-                />
-                <Button onClick={handleSend}>Send</Button>
-            </div>
+            <Input
+                input={input}
+                setInput={setInput}
+                handleKeyDown={handleKeyDown}
+                handleSend={handleSend}
+            />
         </div>
     );
 };
 
-export default Home;
+export default Chat;
