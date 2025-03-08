@@ -1,6 +1,6 @@
 import React from "react";
 import './ToolContent.css'
-import { LoaderPinwheel } from 'lucide-react';
+import { LoaderPinwheel, CircleCheck } from 'lucide-react';
 
 // The actual tool content structure
 export interface ToolContentProp {
