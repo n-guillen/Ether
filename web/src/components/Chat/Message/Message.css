@@ -77,7 +77,18 @@
 
 /* Making the message's have full space on smaller screen */
 @media screen and (max-width: 800px) {
+    .message {
+        flex-direction: column;
+    }
     .message .from, .message .space {
         flex: 0;
+    }
+    .message .from {
+        flex-direction: row;
+        padding-bottom: 10px;
+        padding-left: 10px;
+    }
+    .message .content {
+        padding-top: 0px;
     }
 }
