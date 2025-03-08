@@ -1,11 +1,13 @@
 import React from 'react';
+import { Content, ContentProp } from './Content/Content';
+
 import './Message.css'
 
 // The message prop interface
 export interface MessageProps {
     id: string;
     type: 'user' | 'assistant';
-    content: string;
+    content: ContentProp[];
     timestamp: Date;
 }
 
@@ -23,7 +25,9 @@ const Message: React.FC<MessageProps> = ({ id, type, content, timestamp }) => {
                 </div>
             </div>
             <div className='content'>
-                <p>{content}</p>
+                {content.map((item, index) => (
+                    <Content key={index} content={item}/>
+                ))}
             </div>
             <div className='space'></div>
         </div>
