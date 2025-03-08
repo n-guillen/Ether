@@ -13,7 +13,7 @@ function App() {
       <div className="main-container">
         <Navigation/>
 
-        <div className="content">
+        <div className="main-content">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/chat" element={<Chat />} />
