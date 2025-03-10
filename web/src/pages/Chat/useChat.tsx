@@ -1,12 +1,29 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { MessageProp } from "@/components/Chat/Message/Message";
 import { TextContentProp } from '@/components/Chat/Message/Content/TextContent/TextContent'
 import { ToolContentProp } from '@/components/Chat/Message/Content/ToolContent/ToolContent'
+import { SocketService } from "./socketService";
 
 export const useChat = () => {
+    const socketRef = useRef<SocketService | null>(null);
     const [input, setInput] = useState('');
     const [messages, setMessages] = useState<MessageProp[]>([]); // The list of messages for the chat
-    const [isLocked, setIsLocked] = useState(false); // If the chat is locked or not
+    const [isLocked, setIsLocked] = useState<boolean>(false); // If the chat is locked or not
+
+    // Initialize a socket on mount
+    useEffect(() => {
+        socketRef.current = new SocketService();
+
+        // Handling recieving a new message from the back-end
+        socketRef.current.subscribe('newMessage', (data) => {
+            setMessages((prev) => [...prev, data]); // Assume data is the same format as the MessageProp
+            setIsLocked(false); // Unlock chatting
+        });
+        socketRef.current.subscribe('toolResult', (data) => {
+            updateToolFinished(data['tool-id'], data.finished, data.successful)
+        });
+
+    }, []);
 
     // Adding a new message to state
     const addMessage = (message: MessageProp) => {
@@ -31,12 +48,30 @@ export const useChat = () => {
             }
 
             addMessage(userMessage); // Add the message to state
-            setIsLocked(true); // Lock the chat until the model responds
             setInput('') // Clear the input
+            setIsLocked(true); // Lock the chat until the model responds
 
-            sendDemoMessage(); // DEMO MESSAGE
+            socketRef.current?.emit('sendMessage', userMessage); // Emit the message over the socket
+            // sendDemoMessage(); // DEMO MESSAGE
         }
     }
+
+    const updateToolFinished = (toolId: string, finished: boolean, successful: bool) => {
+        setMessages(prevMessages =>
+            prevMessages.map(message => ({
+                ...message,
+                content: message.content.map(item => {
+                    // If the item is a tool and the tool-id matches, update the finished status
+                    if (item.type === 'tool' && item['tool-id'] === toolId) {
+                        item.finished = finished;
+                        item.successful = successful;
+                        return { ...item };
+                    }
+                    return item;
+                }),
+            }))
+        );
+    };
 
     const sendDemoMessage = () => {
         /* DEMO MESSAGES */

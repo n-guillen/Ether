@@ -21,7 +21,7 @@ export const Message: React.FC<MessageProp> = ({ id, type, content, timestamp })
                 </div>
                 <div id='meta'>
                     <p id='type'>{type}</p>
-                    <p id='timestamp'>{timestamp.toLocaleTimeString()}</p>
+                    {/* <p id='timestamp'>{timestamp.toLocaleTimeString()}</p> */}
                 </div>
             </div>
             <div className='content'>

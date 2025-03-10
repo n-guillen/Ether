@@ -1,9 +1,7 @@
-import React, {useState, useEffect} from 'react'
+import React, {} from 'react'
 
 import Welcome from '@/components/Chat/Welcome/Welcome'
-import { Message, MessageProp} from '@/components/Chat/Message/Message'
-import { TextContentProp } from '@/components/Chat/Message/Content/TextContent/TextContent'
-import { ToolContentProp } from '@/components/Chat/Message/Content/ToolContent/ToolContent'
+import { Message } from '@/components/Chat/Message/Message'
 import Input from '@/components/Chat/Input/Input'
 import { useChat } from './useChat'
 
