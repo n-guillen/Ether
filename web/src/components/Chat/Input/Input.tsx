@@ -7,10 +7,11 @@ interface InputProps {
     input: string;
     setInput: (value: string) => void;
     handleKeyDown: (event: React.KeyboardEvent<HTMLTextAreaElement>) => void;
-    handleSend: () => void;
+    handleSendMessage: () => void;
+    disabled: boolean;
 }
 
-const Input: React.FC<InputProps> = ({ input, setInput, handleKeyDown, handleSend }) => {
+const Input: React.FC<InputProps> = ({ input, setInput, handleKeyDown, handleSendMessage, disabled }) => {
     return (
         <div className="input">
             <textarea
@@ -19,7 +20,7 @@ const Input: React.FC<InputProps> = ({ input, setInput, handleKeyDown, handleSen
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
             />
-            <Button onClick={handleSend}>Send</Button>
+            <Button onClick={handleSendMessage} disabled={disabled} >Send</Button>
         </div>
     );
 };

@@ -4,7 +4,7 @@ import { Content, ContentProp } from './Content/Content';
 import './Message.css'
 
 // The message prop interface
-export interface MessageProps {
+export interface MessageProp {
     id: string;
     type: 'user' | 'assistant';
     content: ContentProp[];
@@ -12,7 +12,7 @@ export interface MessageProps {
 }
 
 // The message component takes a message object and renders it
-const Message: React.FC<MessageProps> = ({ id, type, content, timestamp }) => {
+export const Message: React.FC<MessageProp> = ({ id, type, content, timestamp }) => {
     return (
         <div className={`message ${type}`} data-id={id}>
             <div className='from' >
@@ -33,5 +33,3 @@ const Message: React.FC<MessageProps> = ({ id, type, content, timestamp }) => {
         </div>
     )
 }
-
-export default Message
