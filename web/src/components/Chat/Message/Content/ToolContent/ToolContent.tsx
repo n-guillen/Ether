@@ -1,4 +1,4 @@
-import React from "react";
+import { useState } from 'react';
 import './ToolContent.css'
 import { LoaderPinwheel, CircleCheck, CircleX } from 'lucide-react';
 
@@ -9,6 +9,7 @@ export interface ToolContentProp {
     title: string;
     finished: boolean;
     successful: boolean;
+    input: {[key: string]: string | number};
 }
 
 // For when we pass the content through
@@ -16,29 +17,37 @@ interface ToolContentProps {
     content: ToolContentProp;
 }
 
-export const ToolContent: React.FC<ToolContentProps> = ({content}) => {
+export const ToolContent: React.FC<ToolContentProps> = ({ content }) => {
+    const [isOpen, setIsOpen] = useState(false);
+    let statusIcon;
+    let statusClass = "tool-content";
+
     if (content.finished) {
         if (content.successful) {
-            return (
-                <div className="tool-content success">
-                    <CircleCheck className="status-icon" size={20} strokeWidth={1} />
-                    <p>{content.title}</p>
-                </div>
-            )
+            statusIcon = <CircleCheck className="status-icon" size={20} strokeWidth={1} />;
+            statusClass += " success";
         } else {
-            return (
-                <div className="tool-content fail">
-                    <CircleX className="status-icon" size={20} strokeWidth={1} />
-                    <p>{content.title}</p>
-                </div>
-            )
+            statusIcon = <CircleX className="status-icon" size={20} strokeWidth={1} />;
+            statusClass += " fail";
         }
     } else {
-        return (
-            <div className="tool-content working">
-                <LoaderPinwheel className="status-icon loading" size={20} strokeWidth={1} />
+        statusIcon = <LoaderPinwheel className="status-icon loading" size={20} strokeWidth={1} />;
+        statusClass += " working";
+    }
+
+    return (
+        <div className={statusClass}>
+            <div className="header" onClick={() => setIsOpen(!isOpen)}>
+                {statusIcon}
                 <p>{content.title}</p>
             </div>
-        )
-    };
-}
+            <div className={`info ${isOpen ? "open" : "closed"}`}>
+                {Object.entries(content.input).map(([key, value]) => (
+                    <p key={key}>
+                        <span id="key">{key}</span>:<span id="value">{value}</span>
+                    </p>
+                ))}
+            </div>
+        </div>
+    );
+};
