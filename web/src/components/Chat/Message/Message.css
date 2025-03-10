@@ -75,6 +75,16 @@
     font-size: 115%;
 }
 
+.message .content .loader {
+    height: 100%;
+    background-image: url("../../public/preloaders/load01.gif");
+    background-repeat: no-repeat;
+    background-size: 21px;
+    background-position: center 11px;
+    margin-right: auto;
+    width: 22px;
+}
+
 /* Making the message's have full space on smaller screen */
 @media screen and (max-width: 800px) {
     .message {
