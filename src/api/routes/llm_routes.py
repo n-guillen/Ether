@@ -8,6 +8,8 @@ This module defines all of the socket-io routes to host for llm api logic.
 from flask_socketio import SocketIO
 from ...application.use_cases import *
 
+from ...application.events import *
+
 def register_llm_events(socketio: SocketIO):
     # When we receive a message to process
     @socketio.on("sendMessage")
