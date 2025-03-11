@@ -77,6 +77,7 @@
 
 .message .content .processing {
     height: 100%;
+    min-height: 50px;
     width: 22px;
     margin-right: auto;
 
@@ -102,5 +103,9 @@
     }
     .message .content {
         padding-top: 0px;
+    }
+
+    .message .content .processing {
+        margin-left: 9px
     }
 }
