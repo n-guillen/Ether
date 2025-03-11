@@ -61,6 +61,8 @@
 .info .result p {
     margin-top: 10px;
     padding: 10px;
+    
+    font-size: medium;
     background-color: #ffffff12;
     border-radius: 10px;
     border: 1px solid #ffffff17;
