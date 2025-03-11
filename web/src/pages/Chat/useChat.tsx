@@ -52,6 +52,7 @@ export const useChat = () => {
 
             addMessage(userMessage);
             setInput('') // Clear the input
+            setIsLocked(true);
 
             socketRef.current?.emit('sendMessage', userMessage); // Emit the message over the socket
         }

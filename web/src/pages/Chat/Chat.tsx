@@ -12,7 +12,7 @@ const Chat: React.FC = () => {
 
     // Listen for Enter on the input textarea
     const handleKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
-        if (event.key === "Enter") {
+        if (event.key === "Enter" && !isLocked) {
             event.preventDefault(); // Prevents new lines in the textarea
             handleSendMessage();
         }
