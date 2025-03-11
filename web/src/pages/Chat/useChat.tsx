@@ -20,8 +20,11 @@ export const useChat = () => {
             setIsLocked(false); // Unlock chatting
         });
         socketRef.current.subscribe('toolResult', (data) => {
-            updateToolFinished(data['tool-id'], data.finished, data.successful)
+            updateToolFinished(data)
         });
+        // socketRef.current.subscribe('processingResponse', (data) => {
+        //     setIsLocked(data.processing);
+        // });
 
     }, []);
 
@@ -56,15 +59,15 @@ export const useChat = () => {
         }
     }
 
-    const updateToolFinished = (toolId: string, finished: boolean, successful: bool) => {
+    const updateToolFinished = (data: ToolContentProp) => {
         setMessages(prevMessages =>
             prevMessages.map(message => ({
                 ...message,
                 content: message.content.map(item => {
                     // If the item is a tool and the tool-id matches, update the finished status
-                    if (item.type === 'tool' && item['tool-id'] === toolId) {
-                        item.finished = finished;
-                        item.successful = successful;
+                    if (item.type === 'tool' && item['tool-id'] === data['tool-id']) {
+                        item.finished = true;
+                        item.result = data.result
                         return { ...item };
                     }
                     return item;
@@ -73,23 +76,5 @@ export const useChat = () => {
         );
     };
 
-    const sendDemoMessage = () => {
-        /* DEMO MESSAGES */
-                    var demoText: TextContentProp = {
-                        type: 'text',
-                        text: 'Yes of course! I\'ll go ahead and create three text files on your desktop each with a random color as the suffix on the end of each file.'
-                    }
-                    var demoTool: ToolContentProp = {
-                        type: 'tool',
-                        'tool-id': 'a1b2c3d4e5f6g7h8i9j10k11l12m13n14o15',
-                        title: 'Creating files',
-                        finished: false,
-                        successful: false
-        
-                    }
-                    var demoMessage: MessageProp = { id: '1', type: 'assistant', content: [demoText, demoTool], timestamp: new Date() }
-                    addMessage(demoMessage)
-    }
-
-    return {input, setInput, messages, addMessage, isLocked, setIsLocked, handleSendMessage, sendDemoMessage};
+    return {input, setInput, messages, addMessage, isLocked, setIsLocked, handleSendMessage};
 };

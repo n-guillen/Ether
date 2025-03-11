@@ -55,6 +55,15 @@
 }
 .status-icon.loading {
     animation: spin 2s linear infinite;
+    stroke: #657394;
+}
+
+.info .result p {
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #ffffff12;
+    border-radius: 10px;
+    border: 1px solid #ffffff17;
 }
 
 /* Loading animation */

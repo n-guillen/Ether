@@ -2,14 +2,19 @@ import { useState } from 'react';
 import './ToolContent.css'
 import { LoaderPinwheel, CircleCheck, CircleX } from 'lucide-react';
 
+export interface ToolResultProp {
+    successful: boolean;
+    details: string;
+}
+
 // The actual tool content structure
 export interface ToolContentProp {
     type: 'tool';
     'tool-id': string;
     title: string;
     finished: boolean;
-    successful: boolean;
     input: {[key: string]: string | number};
+    result?: ToolResultProp;
 }
 
 // For when we pass the content through
@@ -23,8 +28,8 @@ export const ToolContent: React.FC<ToolContentProps> = ({ content }) => {
     let statusClass = "tool-content";
 
     if (content.finished) {
-        if (content.successful) {
-            statusIcon = <CircleCheck className="status-icon" size={20} strokeWidth={1} />;
+        if (content.result?.successful) {
+            statusIcon = <CircleCheck className="status-icon" size={20} strokeWidth={1} stroke='#4a8941' />;
             statusClass += " success";
         } else {
             statusIcon = <CircleX className="status-icon" size={20} strokeWidth={1} />;
@@ -36,8 +41,8 @@ export const ToolContent: React.FC<ToolContentProps> = ({ content }) => {
     }
 
     return (
-        <div className={statusClass}>
-            <div className="header" onClick={() => setIsOpen(!isOpen)}>
+        <div className={statusClass} onClick={() => setIsOpen(!isOpen)}>
+            <div className="header">
                 {statusIcon}
                 <p>{content.title}</p>
             </div>
@@ -47,6 +52,11 @@ export const ToolContent: React.FC<ToolContentProps> = ({ content }) => {
                         <span id="key">{key}</span>:<span id="value">{value}</span>
                     </p>
                 ))}
+                {content.result && (
+                    <div className='result'>
+                        <p>{content.result?.details}</p>
+                    </div>
+                )}
             </div>
         </div>
     );
