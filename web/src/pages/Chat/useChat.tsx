@@ -24,6 +24,11 @@ export const useChat = () => {
             setIsLocked(data.processing);
         });
 
+        // Cleanup function: disconnect the socket when the component unmounts
+        return () => {
+            socketRef.current?.disconnect();
+            socketRef.current = null;
+        };
     }, []);
 
     // Adding a new message to state
