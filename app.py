@@ -2,7 +2,7 @@
 from flask import Flask
 from flask_socketio import SocketIO
 
-from src.api.routes import register_events
+from src.api import register_events
 from src.application.events import *
 
 app = Flask(__name__)
