@@ -1,0 +1,40 @@
+/*********/
+/* Fonts */
+@font-face {
+    font-family: 'Archia';
+    src: url('../public/fonts/archia-regular-webfont.ttf') format('truetype');
+}
+@font-face {
+    font-family: "Geist";
+    src: url("https://cdn.prod.website-files.com/65dde91b97f57798d8d9f792/65e70181b04f4bf0a43551c8_Geist-Regular.otf") format("opentype");
+}
+
+/*****************/
+/* Global styles */
+body {margin: 0px;}
+* {color: white; font-family: "Geist";}
+h1 {font-weight: 100;}
+
+/*****************/
+/* Main container */
+.main-container {
+    /* Flex controls */
+    display: flex;
+    flex-direction: row;
+
+    /* Dimensionals */
+    width: 100%;
+    height: 100vh;
+
+    /* Appearance */
+    background-color: rgb(12, 12, 12);
+}
+
+/***********/
+/* Content */
+.main-content {
+    flex: 1;
+    display: flex;
+    
+    overflow: auto;
+}

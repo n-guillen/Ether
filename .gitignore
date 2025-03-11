@@ -1,2 +1,4 @@
 scratch01.py
 scratch01.py
+*.pyc
+__pycache__/

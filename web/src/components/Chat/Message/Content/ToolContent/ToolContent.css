@@ -1,0 +1,80 @@
+.tool-content {
+    display: flex;
+    flex-direction: column;
+
+    margin: 20px;
+    margin-left: 0px;
+    margin-right: 0px;
+    padding: 15px;
+
+    border: 1px solid #ffffff17;
+    border-radius: 10px;
+}
+.tool-content.working {
+    background-color: #6f85fb1a;
+}
+.tool-content.success {
+    background-color: #6ffb7e1a;
+}
+.tool-content.fail {
+    background-color: #fb6f6f1a;
+}
+
+.tool-content .header {
+    display: flex;
+    align-items: center;
+}
+.tool-content .info {
+    margin-top: 10px;
+}
+.info.open {
+    display: unset;
+}
+.info.closed {
+    display: none;
+}
+.info #key {
+    padding: 2px;
+    padding-left: 5px;
+    padding-right: 5px;
+
+    font-family: consolas;
+    font-size: medium;
+    border-radius: 3px;
+    background-color: #ffffff0d;
+}
+.info #value {
+    margin-left: 5px;
+
+    font-size: medium;
+    font-family: consolas;
+}
+
+.status-icon {
+    margin-right: 5px;
+}
+.status-icon.loading {
+    animation: spin 2s linear infinite;
+    stroke: #657394;
+}
+
+.info .result p {
+    margin-top: 10px;
+    padding: 10px;
+    
+    font-size: medium;
+    background-color: #ffffff12;
+    border-radius: 10px;
+    border: 1px solid #ffffff17;
+}
+
+/* Loading animation */
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
