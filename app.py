@@ -16,9 +16,12 @@ def emit_processing_response(data):
     socketio.emit(Event.processing_response.value, data)
 def emit_new_message(data):
     socketio.emit(Event.new_message.value, data)
+def emit_tool_result(data):
+    socketio.emit(Event.tool_result.value, data)
 
 subscribe(Event.processing_response, emit_processing_response)
 subscribe(Event.new_message, emit_new_message)
+subscribe(Event.tool_result, emit_tool_result)
 
 @app.route('/')
 def index():

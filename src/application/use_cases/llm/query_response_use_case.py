@@ -31,16 +31,47 @@ def query_response(data):
     response = window.query()
 
     # 3.) Raise a new message event for the model's response
+    def content_to_dto(content):
+        if content.type == ContentType.text:
+            return content.to_dict()
+        elif content.type == ContentType.tool_use:
+            tool_use_content: ToolUseContent = content
+            return_data = {
+                "type": "tool",
+                "tool-id": tool_use_content.id,
+                "title": tool_use_content.name,
+                "finished": False,
+                "successful": False,
+                "input": tool_use_content.input,
+                }
+            return return_data
+        else:
+            return content.to_dict()
     event_data = {
-            "id": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%f")[:-3],
-            "type": response.type.value,
-            "content": [content.to_dict() for content in response.content],
-            "timestamp": datetime.now(timezone.utc).isoformat(timespec="milliseconds")
-            + "Z",
-        }
+        "id": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%f")[:-3],
+        "type": response.type.value,
+        "content": [content_to_dto(content) for content in response.content],
+        "timestamp": datetime.now(timezone.utc).isoformat(timespec="milliseconds")
+        + "Z",
+    }
     publish(
         Event.new_message,
         event_data,
     )
 
+    # 4.) If the model called a tool, execute it and raise the results
+    for content in response.content:
+        if content.type == ContentType.tool_use:
+            tool_use_content: ToolUseContent = content
+            tool_result_content = window.use_tool(tool_use_content) # Use the tool
+
+            publish( # Raise an event with the results of the tool use
+                Event.tool_result,
+                {
+                    "tool-id": tool_result_content.use_id,
+                    "successful": tool_result_content.tool_result.success,
+                    "details": tool_result_content.tool_result.details
+                },
+            )
+            
     publish(Event.processing_response, {"processing": False}) # Communicate that we are finished processing a response

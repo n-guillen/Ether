@@ -14,4 +14,4 @@ def register_llm_events(socketio: SocketIO):
     # When we receive a message to process
     @socketio.on("sendMessage")
     def on_send_message(data):
-        query_response(data)
+        socketio.start_background_task(query_response, data)
