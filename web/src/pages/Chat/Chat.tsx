@@ -36,6 +36,15 @@ const Chat: React.FC = () => {
                                 timestamp={message.timestamp}
                             />
                         ))}
+                        {isLocked && (
+                            <div className='message assistant'>
+                                <div className='from'><div id='avatar'></div></div>
+                                <div className='content'>
+                                    <div className='processing'></div>
+                                </div>
+                                <div className='space'></div>
+                            </div>
+                        )}
                     </div>
                 )}
             </div>

@@ -16,15 +16,14 @@ export const useChat = () => {
 
         // Handling recieving a new message from the back-end
         socketRef.current.subscribe('newMessage', (data) => {
-            setMessages((prev) => [...prev, data]); // Assume data is the same format as the MessageProp
-            setIsLocked(false); // Unlock chatting
+            addMessage(data)
         });
         socketRef.current.subscribe('toolResult', (data) => {
             updateToolFinished(data)
         });
-        // socketRef.current.subscribe('processingResponse', (data) => {
-        //     setIsLocked(data.processing);
-        // });
+        socketRef.current.subscribe('processingResponse', (data) => {
+            setIsLocked(data.processing);
+        });
 
     }, []);
 
@@ -52,7 +51,7 @@ export const useChat = () => {
 
             addMessage(userMessage); // Add the message to state
             setInput('') // Clear the input
-            setIsLocked(true); // Lock the chat until the model responds
+            // setIsLocked(true); // Lock the chat until the model responds
 
             socketRef.current?.emit('sendMessage', userMessage); // Emit the message over the socket
             // sendDemoMessage(); // DEMO MESSAGE
