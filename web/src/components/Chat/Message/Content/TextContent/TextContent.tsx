@@ -14,7 +14,12 @@ interface TextContentProps {
 export const TextContent: React.FC<TextContentProps> = ({content}) => {
     return (
         <div>
-            <p>{content.text}</p>
+            <p>{content.text.split('\n').map((line, index) => (
+                <React.Fragment key={index}>
+                    {line}
+                    <br />
+                </React.Fragment>
+            ))}</p>
         </div>
     )
 }
