@@ -10,7 +10,6 @@ from ...entities.tools.tool_registry import tool_registry
 from ...entities.llm.content import *
 from ...entities.llm.context.context import Context
 from .parse_response import parse_response
-from ...entities.llm.prompts import *
 import anthropic
 
 # The logic for invoking a model
@@ -26,9 +25,9 @@ def invoke_model(window: list[Context], system: str = None, additional_tool_regi
     if additional_tool_registry: combined_registry.update(additional_tool_registry)
 
     response = anthropic.Anthropic().messages.create(
-        model="claude-3-7-sonnet-latest",
+        model="claude-3-5-sonnet-20241022",
         max_tokens=1024,
-        system=system or ether_prompt,
+        system=system or "",
         messages=[context.to_dict() for context in window],
         tools=[tool.to_dict() for tool in combined_registry.values()],
         # tool_choice={"type": "any"}
