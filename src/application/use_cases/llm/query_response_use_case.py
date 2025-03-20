@@ -32,58 +32,60 @@ def query_response(data):
 
     # 2.) Query the model with the deserialized context
     window.add_context(user_context)
-    # response = window.query()
-    ### Run the blocking model query in a separate thread.
-    future = executor.submit(window.query)
-    response = future.result()  # This call blocks only this thread.
+    working: bool = True
+    
+    while (working):
+        future = executor.submit(window.query)
+        response = future.result()  # This call blocks only this thread.
 
-    # 3.) Raise a new message event for the model's response
-    def content_to_dto(content):
-        if content.type == ContentType.text:
-            return content.to_dict()
-        elif content.type == ContentType.tool_use:
-            tool_use_content: ToolUseContent = content
-            return_data = {
-                "type": "tool",
-                "tool-id": tool_use_content.id,
-                "title": tool_use_content.name,
-                "finished": False,
-                "successful": False,
-                "input": tool_use_content.input,
-                }
-            return return_data
-        else:
-            return content.to_dict()
-    event_data = {
-        "id": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%f")[:-3],
-        "type": response.type.value,
-        "content": [content_to_dto(content) for content in response.content],
-        "timestamp": datetime.now(timezone.utc).isoformat(timespec="milliseconds")
-        + "Z",
-    }
-    publish(
-        Event.new_message,
-        event_data,
-    )
+        # 3.) Raise a new message event for the model's response
+        def content_to_dto(content):
+            if content.type == ContentType.text:
+                return content.to_dict()
+            elif content.type == ContentType.tool_use:
+                tool_use_content: ToolUseContent = content
+                return_data = {
+                    "type": "tool",
+                    "tool-id": tool_use_content.id,
+                    "title": tool_use_content.name,
+                    "finished": False,
+                    "successful": False,
+                    "input": tool_use_content.input,
+                    }
+                return return_data
+            else:
+                return content.to_dict()
+        event_data = {
+            "id": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%f")[:-3],
+            "type": response.type.value,
+            "content": [content_to_dto(content) for content in response.content],
+            "timestamp": datetime.now(timezone.utc).isoformat(timespec="milliseconds")
+            + "Z",
+        }
+        publish(
+            Event.new_message,
+            event_data,
+        )
 
-    # 4.) If the model called a tool, execute it and raise the results
-    tool_uses = []
-    for content in response.content:
-        if content.type == ContentType.tool_use:
-            tool_use_content: ToolUseContent = content
-            tool_uses.append(tool_use_content) # Add it to the list
+        # 4.) If the model called a tool, execute it and raise the results
+        tool_uses = []
+        for content in response.content:
+            if content.type == ContentType.tool_use:
+                tool_use_content: ToolUseContent = content
+                tool_uses.append(tool_use_content) # Add it to the list
 
-    if len(tool_uses) > 0:
-        tool_results: Context = window.use_tools(tool_uses)
+        if len(tool_uses) > 0:
+            tool_results: Context = window.use_tools(tool_uses)
 
-        for tool_result_content in tool_results.content:
-            publish( # Raise an event with the results of the tool use
-                Event.tool_result,
-                {
-                    "tool-id": tool_result_content.use_id,
-                    "successful": tool_result_content.tool_result.success,
-                    "details": tool_result_content.tool_result.details
-                },
-            )
+            for tool_result_content in tool_results.content:
+                publish( # Raise an event with the results of the tool use
+                    Event.tool_result,
+                    {
+                        "tool-id": tool_result_content.use_id,
+                        "successful": tool_result_content.tool_result.success,
+                        "details": tool_result_content.tool_result.details
+                    },
+                )
+        else: working = False # The model is no longer needing to process results, so end the loop
 
     publish(Event.processing_response, {"processing": False}) # Communicate that we are finished processing a response
