@@ -6,7 +6,7 @@ from src.api import register_events
 from src.application.events import *
 
 app = Flask(__name__)
-socketio = SocketIO(app, cors_allowed_origins="*")
+socketio = SocketIO(app, cors_allowed_origins="*", async_mode="threading")
 
 # Register our API routes/ received events
 register_events(socketio)
