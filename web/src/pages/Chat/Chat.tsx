@@ -1,4 +1,4 @@
-import React, {} from 'react'
+import { useEffect, useRef } from 'react'
 
 import Welcome from '@/components/Chat/Welcome/Welcome'
 import { Message } from '@/components/Chat/Message/Message'
@@ -9,6 +9,17 @@ import './Chat.css'
 
 const Chat: React.FC = () => {
     const { input, setInput, messages, isLocked, handleSendMessage} = useChat();
+    const messageListRef = useRef<HTMLDivElement | null>(null);
+
+    useEffect(() => {
+        if (messageListRef.current) {
+            messageListRef.current.scrollTo({
+                top: messageListRef.current.scrollHeight,
+                behavior: 'smooth'
+            });
+        }
+    }, [messages]);
+
 
     // Listen for Enter on the input textarea
     const handleKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -26,7 +37,7 @@ const Chat: React.FC = () => {
                     <Welcome />
                 ):(
                     // Otherwise, display each message in state
-                    <div className='message-list'>
+                    <div className='message-list' ref={messageListRef}>
                         {messages.map(message => (
                             <Message
                                 key={message.id}
