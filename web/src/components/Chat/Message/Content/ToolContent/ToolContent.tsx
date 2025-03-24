@@ -3,7 +3,7 @@ import './ToolContent.css'
 import { LoaderPinwheel, CircleCheck, CircleX } from 'lucide-react';
 
 export interface ToolResultProp {
-    'tool-id': string;
+    id: string;
     successful: boolean;
     details: string;
 }
@@ -11,7 +11,7 @@ export interface ToolResultProp {
 // The actual tool content structure
 export interface ToolContentProp {
     type: 'tool';
-    'tool-id': string;
+    id: string;
     title: string;
     finished: boolean;
     input: {[key: string]: string | number};

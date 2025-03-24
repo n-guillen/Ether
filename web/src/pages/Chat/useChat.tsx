@@ -64,8 +64,8 @@ export const useChat = () => {
             prevMessages.map(message => ({
                 ...message,
                 content: message.content.map(item => {
-                    // If the item is a tool and the tool-id matches, update the finished status
-                    if (item.type === 'tool' && item['tool-id'] === data['tool-id']) {
+                    // If the item is a tool and the tool id matches, update the finished status
+                    if (item.type === 'tool' && item.id === data.id) {
                         item.finished = true;
                         item.result = data;
 
