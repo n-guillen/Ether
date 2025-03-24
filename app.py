@@ -5,6 +5,10 @@ from flask_socketio import SocketIO
 from src.api import register_events
 from src.application.events import *
 
+from src.domain.entities.llm.context import *
+
+from src.api.dto.llm.context_dto import *
+
 app = Flask(__name__)
 socketio = SocketIO(app, cors_allowed_origins="*", async_mode="threading")
 
@@ -14,8 +18,10 @@ register_events(socketio)
 # Subscribe to application events
 def emit_processing_response(data):
     socketio.emit(Event.processing_response.value, data)
-def emit_new_message(data):
-    socketio.emit(Event.new_message.value, data)
+
+def emit_new_message(data: Context):
+    socketio.emit(Event.new_message.value, ContextDTO.to_dto(data).model_dump())
+
 def emit_tool_result(data):
     socketio.emit(Event.tool_result.value, data)
 
