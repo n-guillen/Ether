@@ -11,3 +11,6 @@ Ether is a task-and-step oriented agent, with each step being programmatically p
 
 ## Tool calling.
 Tool calling is implemented into Ether, although it is still heavily under development and doesn't implement MCP tooling.
+
+## Limitations.
+This was originally developed with Anthropic's Claude models, and not able to interop with other LLM models.
